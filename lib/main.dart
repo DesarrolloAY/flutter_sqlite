@@ -90,13 +90,21 @@ class _MyHomePageState extends State<MyHomePage> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: Text("Estas seguro de que quieres elimnar este libro?"),
+          title: Text("Confirmar eliminación"),
+          content: Text("¿Estas seguro de que quieres elimnar este libro?"),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.of(context).pop();
               }, 
               child: Text("Cancelar"),
+            ),
+            TextButton(
+              onPressed: () {
+                _eliminarLibro(id);
+                Navigator.of(context).pop();
+              }, 
+              child: Text("Eliminar"),
             ),
           ],
         );
@@ -138,7 +146,7 @@ class _MyHomePageState extends State<MyHomePage> {
             ),
             TextButton(
               onPressed: () {
-                if (_tituloController.text!.isEmpty){
+                if (_tituloController.text!.isNotEmpty){
                   _actualizarLibro(id, _tituloController.text.toString());
                 }
                 Navigator.of(context).pop();
